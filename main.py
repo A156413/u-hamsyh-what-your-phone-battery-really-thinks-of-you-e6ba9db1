@@ -16,7 +16,9 @@ LINE = (
 
 
 def main() -> None:
+    # Word count is derived from whitespace splitting, matching the gate.
     words = LINE.split()
+    assert LINE == LINE.strip(), "entry must not have surrounding whitespace"
     assert LINE.strip(), "entry must not be blank"
     assert "\n" not in LINE, "entry must be a single line"
     assert len(LINE) <= MAX_CHARS, f"entry is {len(LINE)} chars, limit {MAX_CHARS}"
